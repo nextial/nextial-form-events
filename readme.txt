@@ -106,6 +106,10 @@ ChatGPT is a trademark of OpenAI. Claude is a trademark of Anthropic. Contact Fo
 
 == Frequently Asked Questions ==
 
+= My form e-mails stopped arriving. Did I lose the leads? =
+
+With the form plugin alone, you may have: Contact Form 7 keeps no copy of submissions, and when the notification e-mail is not delivered (broken mail or SMTP settings, a provider filter, the spam folder) nobody is told. Nextial Form Events does not go through e-mail: each valid submission is sent from your site straight to ChatGPT and stays readable by Claude and other connected assistants (the last 50, up to 30 days), even when the form's e-mail fails. We tested it with Contact Form 7 6.2.6 and SMTP switched off: Contact Form 7 reported the failed e-mail (`mail_failed`) and no e-mail left the site, while the visitor's name, e-mail and message were sent to ChatGPT and listed by `list_recent_submissions`. The other supported form plugins send the event from their own submission step, not from the e-mail. This works while ChatGPT is subscribed or an assistant is connected. To keep every lead on your site, be alerted when the site cannot send the e-mail and resend it in one click, use the optional Lead Desk add-on.
+
 = ChatGPT says the plugin has no events =
 
 ChatGPT keeps a copy of the plugin's tools and events. After installing or updating Nextial Form Events, open ChatGPT Settings → Plugins → your site → **Refresh tools**, then start a new Work chat. If needed, mention the event explicitly: "@YourSite use the plugin's MCP events: tell me here whenever a form is submitted."
