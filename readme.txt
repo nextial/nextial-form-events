@@ -12,7 +12,7 @@ ChatGPT handles every new Contact Form 7, WPForms, Fluent, Gravity, Formidable o
 
 == Description ==
 
-**Before you install, you need:** one of the supported form plugins, a ChatGPT plan with **Work** chats and custom MCP servers (ChatGPT **Plus** or higher), and a site on **HTTPS**. Without Work chats ChatGPT can read your form entries but cannot react to new ones.
+**Before you install, you need:** one of the supported form plugins, a ChatGPT account that can add **custom MCP servers** and has **Work** chats, and a site on **HTTPS**. Check first: in ChatGPT on the web open **Plugins → Add**; if you see **Add custom MCP server**, you can connect your site. OpenAI's help page currently names Business and Enterprise/Edu for this and does not mention Plus or Pro (see the FAQ).
 
 Nextial Form Events connects your WordPress forms to ChatGPT with **MCP Events**, the way ChatGPT reacts when something happens in a connected app. Each time a visitor submits a form, your site sends ChatGPT a signed notification and ChatGPT does what you asked it to, in plain language:
 
@@ -75,7 +75,7 @@ The settings page has a **self-test** (subscribe → verify → signed delivery 
 = Requirements =
 
 * One of the supported form plugins.
-* A ChatGPT plan that includes **Work** chats and custom MCP servers (developer mode). On plans without Work chats ChatGPT can use the read-only tools but cannot subscribe to events.
+* For live notifications: a ChatGPT account with **Work** chats and **Add custom MCP server** under Plugins → Add (ChatGPT on the web). OpenAI decides which plans have it and has changed this more than once: see "Which ChatGPT plan do I need?" in the FAQ. Claude can connect too, for questions and scheduled checks.
 * For OAuth sign-in: pretty permalinks (any setting other than "Plain"). Without them you can still connect with a secret URL.
 * Your site must be reachable over HTTPS.
 
@@ -109,6 +109,10 @@ ChatGPT is a trademark of OpenAI. Claude is a trademark of Anthropic. Contact Fo
 = My form e-mails stopped arriving. Did I lose the leads? =
 
 With the form plugin alone, you may have: Contact Form 7 keeps no copy of submissions, and when the notification e-mail is not delivered (broken mail or SMTP settings, a provider filter, the spam folder) nobody is told. Nextial Form Events does not go through e-mail: each valid submission is sent from your site straight to ChatGPT and stays readable by Claude and other connected assistants (the last 50, up to 30 days), even when the form's e-mail fails. We tested it with Contact Form 7 6.2.6 and SMTP switched off: Contact Form 7 reported the failed e-mail (`mail_failed`) and no e-mail left the site, while the visitor's name, e-mail and message were sent to ChatGPT and listed by `list_recent_submissions`. The other supported form plugins send the event from their own submission step, not from the e-mail. This works while ChatGPT is subscribed or an assistant is connected. To keep every lead on your site, be alerted when the site cannot send the e-mail and resend it in one click, use the optional Lead Desk add-on.
+
+= Which ChatGPT plan do I need? =
+
+One where ChatGPT on the web shows **Plugins → Add → Add custom MCP server**, and that has Work chats. In December 2026 [OpenAI's help page](https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-apps-in-chatgpt) says custom MCP servers are available for Business and Enterprise/Edu, and does not mention Plus or Pro. We have not confirmed whether Plus and Pro accounts can still add one, so look for that button before you install. In a workspace, an admin may have to allow it. If you don't have it, you can connect Claude instead: it reads your form entries when you ask or on a schedule, but does not get live notifications through its connectors.
 
 = ChatGPT says the plugin has no events =
 
