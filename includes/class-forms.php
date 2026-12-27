@@ -20,7 +20,10 @@ class Nextial_FE_Forms {
 	const MAX_VALUE  = 2000;
 
 	/** Field types that are never sent, whatever the plugin calls them. */
-	const SENSITIVE_TYPES = array( 'password', 'file', 'fileupload', 'file-upload', 'input_file', 'creditcard', 'credit-card', 'stripe-credit-card', 'authorize_net', 'square', 'paypal-commerce', 'payment_method', 'captcha', 'recaptcha', 'hcaptcha', 'turnstile', 'quiz', 'html', 'section', 'page', 'divider', 'pagebreak', 'signature', 'consent_hidden', 'file_upload', 'creditcardnumber', 'creditcardcvc', 'creditcardexpiration', 'creditcardfullname', 'creditcardzip', 'recaptcha_v3', 'spam', 'submit' );
+	const SENSITIVE_TYPES = array( 'password', 'file', 'fileupload', 'file-upload', 'input_file', 'creditcard', 'credit-card', 'stripe-credit-card', 'authorize_net', 'square', 'paypal-commerce', 'payment_method', 'captcha', 'recaptcha', 'hcaptcha', 'turnstile', 'quiz', 'html', 'section', 'page', 'divider', 'pagebreak', 'signature', 'consent_hidden', 'file_upload', 'creditcardnumber', 'creditcardcvc', 'creditcardexpiration', 'creditcardfullname', 'creditcardzip', 'recaptcha_v3', 'spam', 'submit', 'passwordconfirm', 'input_password', 'input_file', 'input_image', 'credit_card', 'stripe_creditcard', 'post_image', 'camera' );
+
+	/** Same rule for types a form plugin or add-on may introduce later ("input_password", "file_upload"...). */
+	const SENSITIVE_TYPE_PATTERN = '/passw|(^|[_-])file|upload|credit[_-]?card|captcha|signature/';
 
 	public static function init() {
 		// Contact Form 7: fires only for valid, non-spam submissions.
@@ -299,7 +302,7 @@ class Nextial_FE_Forms {
 
 	private static function fluent( $entry_id, $form_data, $form ) {
 		$form_id = is_object( $form ) && isset( $form->id ) ? (int) $form->id : 0;
-		if ( ! $form_id ) {
+		if ( ! $form_id || self::fluent_is_spam( $entry_id ) ) {
 			return;
 		}
 		$labels = array();
@@ -325,6 +328,15 @@ class Nextial_FE_Forms {
 		}
 		$url = isset( $form_data['_wp_http_referer'] ) ? home_url( (string) $form_data['_wp_http_referer'] ) : '';
 		self::submit( 'fluent', $form_id, isset( $form->title ) ? $form->title : 'Form ' . $form_id, (string) $entry_id, $fields, $url, admin_url( 'admin.php?page=fluent_forms&route=entries&form_id=' . $form_id . '#/entries/' . (int) $entry_id ) );
+	}
+
+	/**
+	 * With Akismet or CleanTalk set to "mark as spam", Fluent Forms stores the
+	 * entry as spam but still fires submission_inserted.
+	 */
+	private static function fluent_is_spam( $entry_id ) {
+		global $wpdb;
+		return 'spam' === $wpdb->get_var( $wpdb->prepare( "SELECT status FROM {$wpdb->prefix}fluentform_submissions WHERE id = %d", (int) $entry_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 	}
 
 	private static function fluent_walk( array $items, array &$labels, array &$types ) {
@@ -412,10 +424,10 @@ class Nextial_FE_Forms {
 	/**
 	 * Ninja Forms (ninja_forms_after_submission).
 	 *
-	 * @param array $form_data id, settings (title), fields (id, key, label, type, value), actions.
+	 * @param array $form_data form_id, settings (title), fields (id, key, label, type, value), actions.
 	 */
 	public static function on_ninja( $form_data ) {
-		$form_id = is_array( $form_data ) && isset( $form_data['id'] ) ? (int) $form_data['id'] : 0;
+		$form_id = is_array( $form_data ) ? (int) ( $form_data['form_id'] ?? $form_data['id'] ?? 0 ) : 0;
 		if ( ! $form_id ) {
 			return;
 		}
@@ -479,7 +491,7 @@ class Nextial_FE_Forms {
 			$type  = strtolower( (string) ( $f['type'] ?? '' ) );
 			$name  = (string) ( $f['name'] ?? '' );
 			$label = wp_strip_all_tags( (string) ( $f['label'] ?? $name ) );
-			if ( in_array( $type, self::SENSITIVE_TYPES, true ) || preg_match( '/(password|passwd|card.?number|cvv|cvc|iban)/i', $name . ' ' . $label ) ) {
+			if ( in_array( $type, self::SENSITIVE_TYPES, true ) || preg_match( self::SENSITIVE_TYPE_PATTERN, $type ) || preg_match( '/(password|passwd|card.?number|cvv|cvc|iban)/i', $name . ' ' . $label ) ) {
 				continue;
 			}
 			if ( $exclude && ( in_array( strtolower( $name ), $exclude, true ) || in_array( strtolower( $label ), $exclude, true ) ) ) {
