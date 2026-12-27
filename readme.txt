@@ -171,7 +171,7 @@ Nextial Form Events implements the open Model Context Protocol (2026-07-28, with
 == Changelog ==
 
 = 0.1.8 =
-* Privacy fix, Fluent Forms: password fields and uploaded images or files were sent to the connected assistant like any other field, unless the field name or label contained the word "password". They are now always left out, as this page promises. The same applies to credit-card fields of Formidable Forms, "confirm password" of Ninja Forms and camera uploads of WPForms. If one of your Fluent Forms forms has a password field, please update; entries sent before stay in the recent list for up to 30 days.
+* Privacy fix, Fluent Forms: password fields and links to uploaded images were sent to the connected assistant like any other field, unless the field name or label contained the word "password". They are now always left out, as this page promises. The same applies to credit-card fields of Formidable Forms, "confirm password" of Ninja Forms and camera uploads of WPForms. If one of your Fluent Forms forms has a password field, please update; entries sent before stay in the recent list for up to 30 days.
 * Fix, Ninja Forms: submissions never reached the assistant, because the plugin looked for the form number under the wrong name. They now arrive with the form title, the field labels and a link to the entry.
 * Fix, Fluent Forms: when Akismet or CleanTalk is set to "mark as spam", Fluent Forms saves the entry as spam but it was still sent. It no longer is.
 * Tested with real submissions in a browser on Fluent Forms 7.0.1, Ninja Forms 3.16.4, Formidable Forms 7.3, WPForms Lite 2.0.6 and Contact Form 7 6.2.7.

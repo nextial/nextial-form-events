@@ -20,7 +20,7 @@ class Nextial_FE_Forms {
 	const MAX_VALUE  = 2000;
 
 	/** Field types that are never sent, whatever the plugin calls them. */
-	const SENSITIVE_TYPES = array( 'password', 'file', 'fileupload', 'file-upload', 'input_file', 'creditcard', 'credit-card', 'stripe-credit-card', 'authorize_net', 'square', 'paypal-commerce', 'payment_method', 'captcha', 'recaptcha', 'hcaptcha', 'turnstile', 'quiz', 'html', 'section', 'page', 'divider', 'pagebreak', 'signature', 'consent_hidden', 'file_upload', 'creditcardnumber', 'creditcardcvc', 'creditcardexpiration', 'creditcardfullname', 'creditcardzip', 'recaptcha_v3', 'spam', 'submit', 'passwordconfirm', 'input_password', 'input_file', 'input_image', 'credit_card', 'stripe_creditcard', 'post_image', 'camera' );
+	const SENSITIVE_TYPES = array( 'password', 'file', 'fileupload', 'file-upload', 'input_file', 'creditcard', 'credit-card', 'stripe-credit-card', 'authorize_net', 'square', 'paypal-commerce', 'payment_method', 'captcha', 'recaptcha', 'hcaptcha', 'turnstile', 'quiz', 'html', 'section', 'page', 'divider', 'pagebreak', 'signature', 'consent_hidden', 'file_upload', 'creditcardnumber', 'creditcardcvc', 'creditcardexpiration', 'creditcardfullname', 'creditcardzip', 'recaptcha_v3', 'spam', 'submit', 'passwordconfirm', 'input_password', 'input_image', 'credit_card', 'stripe_creditcard', 'post_image', 'camera' );
 
 	/** Same rule for types a form plugin or add-on may introduce later ("input_password", "file_upload"...). */
 	const SENSITIVE_TYPE_PATTERN = '/passw|(^|[_-])file|upload|credit[_-]?card|captcha|signature/';
