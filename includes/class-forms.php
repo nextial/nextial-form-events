@@ -20,7 +20,7 @@ class Nextial_FE_Forms {
 	const MAX_VALUE  = 2000;
 
 	/** Field types that are never sent, whatever the plugin calls them. */
-	const SENSITIVE_TYPES = array( 'password', 'file', 'fileupload', 'file-upload', 'input_file', 'creditcard', 'credit-card', 'stripe-credit-card', 'authorize_net', 'square', 'paypal-commerce', 'payment_method', 'captcha', 'recaptcha', 'hcaptcha', 'turnstile', 'quiz', 'html', 'section', 'page', 'divider', 'pagebreak', 'signature', 'consent_hidden', 'file_upload', 'creditcardnumber', 'creditcardcvc', 'creditcardexpiration', 'creditcardfullname', 'creditcardzip', 'recaptcha_v3', 'spam', 'submit', 'passwordconfirm', 'input_password', 'input_image', 'credit_card', 'stripe_creditcard', 'post_image', 'camera' );
+	const SENSITIVE_TYPES = array( 'password', 'file', 'fileupload', 'file-upload', 'input_file', 'creditcard', 'credit-card', 'stripe-credit-card', 'authorize_net', 'square', 'paypal-commerce', 'payment_method', 'captcha', 'recaptcha', 'hcaptcha', 'turnstile', 'quiz', 'html', 'section', 'page', 'divider', 'pagebreak', 'signature', 'consent_hidden', 'file_upload', 'creditcardnumber', 'creditcardcvc', 'creditcardexpiration', 'creditcardfullname', 'creditcardzip', 'recaptcha_v3', 'spam', 'submit', 'passwordconfirm', 'input_password', 'input_image', 'credit_card', 'stripe_creditcard', 'post_image', 'camera', 'dropbox', 'paypal', 'mollie' );
 
 	/** Same rule for types a form plugin or add-on may introduce later ("input_password", "file_upload"...). */
 	const SENSITIVE_TYPE_PATTERN = '/passw|(^|[_-])file|upload|credit[_-]?card|captcha|signature/';
@@ -378,13 +378,24 @@ class Nextial_FE_Forms {
 			$fields[] = array(
 				'name'  => 'input_' . $field->id,
 				'label' => isset( $field->label ) && '' !== $field->label ? (string) $field->label : 'Field ' . $field->id,
-				'type'  => isset( $field->type ) ? (string) $field->type : '',
+				'type'  => self::gravity_type( $field ),
 				'value' => $value,
 			);
 		}
 		$form_id = (int) ( $form['id'] ?? 0 );
 		$id      = isset( $entry['id'] ) ? (string) $entry['id'] : null;
 		self::submit( 'gravity', $form_id, $form['title'] ?? 'Form ' . $form_id, $id, $fields, (string) ( $entry['source_url'] ?? '' ), admin_url( 'admin.php?page=gf_entries&view=entry&id=' . $form_id . '&lid=' . (int) $id ) );
+	}
+
+	/**
+	 * A Gravity Forms field has a type and, for some fields, an input type: a
+	 * "post_custom_field" can be shown as a file upload. If either is one we
+	 * never send, that is the one to report.
+	 */
+	private static function gravity_type( $field ) {
+		$type  = isset( $field->type ) ? (string) $field->type : '';
+		$input = method_exists( $field, 'get_input_type' ) ? (string) $field->get_input_type() : (string) ( $field->inputType ?? '' ); // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Gravity Forms property.
+		return '' !== $input && self::is_sensitive_type( $input ) ? $input : $type;
 	}
 
 	/**
@@ -480,6 +491,12 @@ class Nextial_FE_Forms {
 		);
 	}
 
+	/** Password, file, payment, captcha and layout fields. */
+	private static function is_sensitive_type( $type ) {
+		$type = strtolower( (string) $type );
+		return in_array( $type, self::SENSITIVE_TYPES, true ) || 1 === preg_match( self::SENSITIVE_TYPE_PATTERN, $type );
+	}
+
 	/**
 	 * @param array $fields Raw fields (name, label, type, value).
 	 * @return array<int,array{name:string,label:string,value:string}>
@@ -491,7 +508,7 @@ class Nextial_FE_Forms {
 			$type  = strtolower( (string) ( $f['type'] ?? '' ) );
 			$name  = (string) ( $f['name'] ?? '' );
 			$label = wp_strip_all_tags( (string) ( $f['label'] ?? $name ) );
-			if ( in_array( $type, self::SENSITIVE_TYPES, true ) || preg_match( self::SENSITIVE_TYPE_PATTERN, $type ) || preg_match( '/(password|passwd|card.?number|cvv|cvc|iban)/i', $name . ' ' . $label ) ) {
+			if ( self::is_sensitive_type( $type ) || preg_match( '/(password|passwd|card.?number|cvv|cvc|iban)/i', $name . ' ' . $label ) ) {
 				continue;
 			}
 			if ( $exclude && ( in_array( strtolower( $name ), $exclude, true ) || in_array( strtolower( $label ), $exclude, true ) ) ) {

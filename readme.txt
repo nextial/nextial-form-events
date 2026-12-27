@@ -4,7 +4,7 @@ Tags: contact form 7, wpforms, chatgpt, mcp, lead management
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.8
+Stable tag: 0.1.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,7 +29,7 @@ https://youtu.be/Tr4-CdZGUyI
 * Contact Form 7
 * WPForms (Lite and Pro)
 * Fluent Forms
-* Gravity Forms
+* Gravity Forms (built from its developer documentation, not yet tested with the real plugin: see the FAQ)
 * Formidable Forms
 * Ninja Forms
 
@@ -126,6 +126,10 @@ Entries that your form plugin (or its Akismet / CAPTCHA integration) rejects as 
 
 All visible fields of the forms you selected, except password, file-upload, payment, CAPTCHA and technical fields, and any field you list under "Never send these fields". Long values are cut at 2,000 characters and at most 50 fields are sent.
 
+= Is Gravity Forms tested? =
+
+Not with the real plugin yet: it is sold only with a paid license and we don't have a copy. The connection follows Gravity Forms' published developer documentation and is tested with entries in that format. Contact Form 7, WPForms Lite, Fluent Forms, Formidable Forms and Ninja Forms are tested with the real plugins and real submissions. If you use Gravity Forms, turn on "listen for real form submissions" on the settings page, send one test entry and check that it arrives with the right fields. If something is missing, tell us in the support forum.
+
 = Can ChatGPT reply to the visitor by itself? =
 
 Nextial Form Events only notifies ChatGPT and lets it read submissions; it cannot send e-mails or change anything on your site. ChatGPT can draft the reply for you, and send it only if you connected an e-mail app to ChatGPT yourself and asked it to.
@@ -169,6 +173,10 @@ Nextial Form Events implements the open Model Context Protocol (2026-07-28, with
 3. Built-in self-test and test receiver: a real Contact Form 7 quote request delivered as a signed form.submitted event, with field labels.
 
 == Changelog ==
+
+= 0.1.9 =
+* Privacy fix, Gravity Forms: links to files uploaded through a Post Custom Field set to "File Upload", or picked with the Dropbox Upload field, were sent to the connected assistant like any other field. They are now left out, as this page promises. Entries sent before stay in the recent list for up to 30 days.
+* This page now says clearly that Gravity Forms support follows its developer documentation and has not been tested with the real plugin.
 
 = 0.1.8 =
 * Privacy fix, Fluent Forms: password fields and links to uploaded images were sent to the connected assistant like any other field, unless the field name or label contained the word "password". They are now always left out, as this page promises. The same applies to credit-card fields of Formidable Forms, "confirm password" of Ninja Forms and camera uploads of WPForms. If one of your Fluent Forms forms has a password field, please update; entries sent before stay in the recent list for up to 30 days.

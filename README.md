@@ -2,6 +2,8 @@
 
 **ChatGPT handles every new form entry on your WordPress site.** Contact Form 7, WPForms, Fluent Forms, Gravity Forms, Formidable and Ninja Forms: each new submission is sent to ChatGPT (or another MCP client) as a signed **MCP Events** notification (`form.submitted`), so the assistant sorts the lead, drafts the reply or flags spam on its own — following instructions you write in plain language.
 
+> Gravity Forms support follows its developer documentation and has not been tested with the real plugin yet (paid only). The other five are tested with the real plugins.
+
 Free on WordPress.org: **https://wordpress.org/plugins/nextial-form-events/**
 2-minute setup video: **https://youtu.be/Tr4-CdZGUyI**
 
