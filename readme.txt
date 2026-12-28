@@ -4,7 +4,7 @@ Tags: contact form 7, wpforms, chatgpt, mcp, lead management
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.9
+Stable tag: 0.1.10
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -173,6 +173,9 @@ Nextial Form Events implements the open Model Context Protocol (2026-07-28, with
 3. Built-in self-test and test receiver: a real Contact Form 7 quote request delivered as a signed form.submitted event, with field labels.
 
 == Changelog ==
+
+= 0.1.10 =
+* Fix: when several visitors submitted a form at the same moment, only one or two of those entries stayed in the recent list that Claude and other assistants read with list_recent_submissions. Notifications to ChatGPT and the entries saved by your form plugin were not affected.
 
 = 0.1.9 =
 * Privacy fix, Gravity Forms: links to files uploaded through a Post Custom Field set to "File Upload", or picked with the Dropbox Upload field, were sent to the connected assistant like any other field. They are now left out, as this page promises. Entries sent before stay in the recent list for up to 30 days.

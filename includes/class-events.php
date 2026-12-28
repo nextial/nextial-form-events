@@ -219,10 +219,41 @@ class Nextial_FE_Events {
 	/* ------------------------------------------------------------------ */
 
 	private static function remember( array $data ) {
-		$list   = self::recent();
-		$list[] = $data;
-		$list   = array_slice( $list, -self::RECENT_MAX );
-		update_option( self::OPT_RECENT, $list, false );
+		self::change_recent(
+			static function ( array $list ) use ( $data ) {
+				$list[] = $data;
+				return array_slice( $list, -self::RECENT_MAX );
+			}
+		);
+	}
+
+	/**
+	 * Read, change and save the recent list, one request at a time: two visitors
+	 * who submit at the same moment would otherwise overwrite each other.
+	 *
+	 * @param callable $change Gets the list, returns the new one.
+	 */
+	private static function change_recent( callable $change ) {
+		global $wpdb;
+		// The lock is server-wide in MySQL, so its name is made for this site.
+		$lock = 'nextial_fe_' . md5( DB_NAME . '|' . $wpdb->prefix );
+		$got  = 1 === (int) $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, 5)', $lock ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		if ( $got ) {
+			// Another request may have saved the list after this one cached it.
+			wp_cache_delete( self::OPT_RECENT, 'options' );
+			$missing = wp_cache_get( 'notoptions', 'options' );
+			if ( is_array( $missing ) && isset( $missing[ self::OPT_RECENT ] ) ) {
+				unset( $missing[ self::OPT_RECENT ] );
+				wp_cache_set( 'notoptions', $missing, 'options' );
+			}
+		}
+		try {
+			update_option( self::OPT_RECENT, $change( self::recent() ), false );
+		} finally {
+			if ( $got ) {
+				$wpdb->query( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $lock ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			}
+		}
 	}
 
 	/**
@@ -245,7 +276,11 @@ class Nextial_FE_Events {
 	}
 
 	public static function purge_recent() {
-		update_option( self::OPT_RECENT, self::recent(), false );
+		self::change_recent(
+			static function ( array $list ) {
+				return $list; // recent() already dropped the old ones.
+			}
+		);
 	}
 
 	/**
