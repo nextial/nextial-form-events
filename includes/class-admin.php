@@ -711,7 +711,7 @@ class Nextial_FE_Admin {
 				<ol>
 					<li><?php esc_html_e( 'In ChatGPT open Plugins → Add → "Add custom MCP server".', 'nextial-form-events' ); ?></li>
 					<li><?php esc_html_e( 'Paste this URL and choose Authentication "OAuth".', 'nextial-form-events' ); ?></li>
-					<li><?php esc_html_e( 'ChatGPT opens this site: sign in and press "Allow". Then, in a Work chat, ask for example "Tell me here whenever someone fills in a form on my site".', 'nextial-form-events' ); ?></li>
+					<li><?php esc_html_e( 'ChatGPT opens this site: sign in and press "Allow". Then, in a new conversation on the web, ask for example "Tell me here whenever someone fills in a form on my site".', 'nextial-form-events' ); ?></li>
 				</ol>
 				<p><input type="text" readonly class="large-text code nextial-fe-select" id="nextial-fe-url" value="<?php echo esc_attr( Nextial_FE_OAuth::resource() ); ?>"></p>
 				<p>

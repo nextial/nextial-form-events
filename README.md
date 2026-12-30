@@ -22,7 +22,7 @@ Free on WordPress.org: **https://wordpress.org/plugins/nextial-form-events/**
 
 ## Before you install
 
-One of the supported form plugins, a ChatGPT account with **Work** chats that can add custom MCP servers (ChatGPT on the web: Plugins → Add → Add custom MCP server) for the automatic events, and a site on **HTTPS**. In December 2026 OpenAI's help page names Business and Enterprise/Edu and does not mention Plus or Pro: check for that button first.
+One of the supported form plugins, a ChatGPT account that can add custom MCP servers (ChatGPT on the web: Plugins → Add → Add custom MCP server) for the automatic events, and a site on **HTTPS**. In December 2026 OpenAI's help page names Business and Enterprise/Edu and does not mention Plus or Pro: check for that button first.
 
 ## Pro: Lead Desk
 

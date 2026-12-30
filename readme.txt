@@ -4,7 +4,7 @@ Tags: contact form 7, wpforms, chatgpt, mcp, lead management
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.10
+Stable tag: 0.1.11
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ ChatGPT handles every new Contact Form 7, WPForms, Fluent, Gravity, Formidable o
 
 == Description ==
 
-**Before you install, you need:** one of the supported form plugins, a ChatGPT account that can add **custom MCP servers** and has **Work** chats, and a site on **HTTPS**. Check first: in ChatGPT on the web open **Plugins → Add**; if you see **Add custom MCP server**, you can connect your site. OpenAI's help page currently names Business and Enterprise/Edu for this and does not mention Plus or Pro (see the FAQ).
+**Before you install, you need:** one of the supported form plugins, a ChatGPT account that can add **custom MCP servers**, and a site on **HTTPS**. Check first: in ChatGPT on the web open **Plugins → Add**; if you see **Add custom MCP server**, you can connect your site. OpenAI's help page currently names Business and Enterprise/Edu for this and does not mention Plus or Pro (see the FAQ).
 
 Nextial Form Events connects your WordPress forms to ChatGPT with **MCP Events**, the way ChatGPT reacts when something happens in a connected app. Each time a visitor submits a form, your site sends ChatGPT a signed notification and ChatGPT does what you asked it to, in plain language:
 
@@ -75,7 +75,7 @@ The settings page has a **self-test** (subscribe → verify → signed delivery 
 = Requirements =
 
 * One of the supported form plugins.
-* For live notifications: a ChatGPT account with **Work** chats and **Add custom MCP server** under Plugins → Add (ChatGPT on the web). OpenAI decides which plans have it and has changed this more than once: see "Which ChatGPT plan do I need?" in the FAQ. Claude can connect too, for questions and scheduled checks.
+* For live notifications: a ChatGPT account with **Add custom MCP server** under Plugins → Add (ChatGPT on the web). OpenAI decides which plans have it and has changed this more than once: see "Which ChatGPT plan do I need?" in the FAQ. Claude can connect too, for questions and scheduled checks.
 * For OAuth sign-in: pretty permalinks (any setting other than "Plain"). Without them you can still connect with a secret URL.
 * Your site must be reachable over HTTPS.
 
@@ -101,7 +101,7 @@ ChatGPT is a trademark of OpenAI. Claude is a trademark of Anthropic. Contact Fo
 2. Check which forms should notify ChatGPT, then copy the connection URL.
 3. In ChatGPT open **Plugins → Add → Add custom MCP server**, paste the URL and choose **OAuth** as authentication.
 4. ChatGPT opens your site: sign in and press **Allow**.
-5. Switch to a **Work** chat, type `@` and pick your site, then ask for example: "Tell me here whenever someone fills in a form on my site, and draft a reply."
+5. Start a new conversation in ChatGPT on the web, type `@` and pick your site, then ask for example: "Tell me here whenever someone fills in a form on my site, and draft a reply."
 6. Submit one of your forms: ChatGPT writes in the chat by itself, usually within a few minutes (your site notifies ChatGPT within seconds; ChatGPT then runs the task).
 
 == Frequently Asked Questions ==
@@ -112,11 +112,15 @@ With the form plugin alone, you may have: Contact Form 7 keeps no copy of submis
 
 = Which ChatGPT plan do I need? =
 
-One where ChatGPT on the web shows **Plugins → Add → Add custom MCP server**, and that has Work chats. In December 2026 [OpenAI's help page](https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-apps-in-chatgpt) says custom MCP servers are available for Business and Enterprise/Edu, and does not mention Plus or Pro. We have not confirmed whether Plus and Pro accounts can still add one, so look for that button before you install. In a workspace, an admin may have to allow it. If you don't have it, you can connect Claude instead: it reads your form entries when you ask or on a schedule, but does not get live notifications through its connectors.
+One where ChatGPT on the web shows **Plugins → Add → Add custom MCP server**. In December 2026 [OpenAI's help page](https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-apps-in-chatgpt) says custom MCP servers are available for Business and Enterprise/Edu, and does not mention Plus or Pro. We have not confirmed whether Plus and Pro accounts can still add one, so look for that button before you install. In a workspace, an admin may have to allow it. If you don't have it, you can connect Claude instead: it reads your form entries when you ask or on a schedule, but does not get live notifications through its connectors.
+
+= The instructions I found mention a "Work" chat. Where is it? =
+
+On 14 December 2026 OpenAI merged Chat and Work: there is no separate Work tab to look for any more. If your ChatGPT still shows one, use it. OpenAI's [documentation](https://developers.openai.com/plugins/build/mcp-events) says plugin events work in eligible conversations on the web, or in the desktop app when the task runs in the cloud. We tested live notifications before that change and have not repeated the test with a real account since.
 
 = ChatGPT says the plugin has no events =
 
-ChatGPT keeps a copy of the plugin's tools and events. After installing or updating Nextial Form Events, open ChatGPT Settings → Plugins → your site → **Refresh tools**, then start a new Work chat. If needed, mention the event explicitly: "@YourSite use the plugin's MCP events: tell me here whenever a form is submitted."
+ChatGPT keeps a copy of the plugin's tools and events. After installing or updating Nextial Form Events, open ChatGPT Settings → Plugins → your site → **Refresh tools**, then start a new conversation on the web. If needed, mention the event explicitly: "@YourSite use the plugin's MCP events: tell me here whenever a form is submitted."
 
 = Will spam reach ChatGPT? =
 
@@ -173,6 +177,9 @@ Nextial Form Events implements the open Model Context Protocol (2026-07-28, with
 3. Built-in self-test and test receiver: a real Contact Form 7 quote request delivered as a signed form.submitted event, with field labels.
 
 == Changelog ==
+
+= 0.1.11 =
+* Setup instructions updated, on the settings page and here: OpenAI merged Chat and Work on 14 December 2026, so you no longer need to look for a "Work" chat. No other change.
 
 = 0.1.10 =
 * Fix: when several visitors submitted a form at the same moment, only one or two of those entries stayed in the recent list that Claude and other assistants read with list_recent_submissions. Notifications to ChatGPT and the entries saved by your form plugin were not affected.
